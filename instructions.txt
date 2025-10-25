@@ -1,0 +1,27 @@
+#Setup
+
+#- npm install then npm run build to compile src into dist before invoking the CLI (README.md:13-29, package.json:9-12, tsconfig.json:6-
+  8).
+#- Export or supply your OpenAI API key via one of the supported locations so every command below can authenticate (README.md:19-24).
+
+#CLI Modes
+
+- Text generation: 
+export OPENAI_API_KEY=... 
+node dist/cli.js --mode text --prompt "Summarise the repository layout" --model gpt-4o (prompt required; optional --model) (src/cli.ts:60-72).
+
+- Vision image generation: 
+export OPENAI_API_KEY=... 
+node dist/cli.js --mode vision --prompt "Paint a sunrise over SF Bay" --model gpt-image-1 --size 1024x1024 --response-format b64_json --output-path sunrise.png (src/cli.ts:74-105).
+
+- Audio transcription:
+export OPENAI_API_KEY=... 
+node dist/cli.js --mode audio --audio-path ./data/interview.mp3 --model gpt-4o-transcribe to print the transcript (src/cli.ts:107-125).
+
+- Audio text-to-speech: 
+OPENAI_API_KEY=... 
+node dist/cli.js --mode audio --text "Thanks for trying the CLI" --model gpt-4o-mini-tts --voice alloy --audio-format mp3 --output-path thanks.mp3
+(writes to the provided path; falls back to speech_output.<format> otherwise) (src/cli.ts:107-139).
+
+Run each command from the repo root after building. Consider adding variations (e.g., different --size, --voice) to exercise additional parameters described in README.md:30-35.
+

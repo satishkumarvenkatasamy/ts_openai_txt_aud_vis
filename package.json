@@ -1,0 +1,24 @@
+{
+  "name": "ts_openai_txt_aud_vis",
+  "version": "1.0.0",
+  "description": "TypeScript clients and CLI for OpenAI text, audio, and vision workflows.",
+  "main": "dist/cli.js",
+  "bin": {
+    "ts-openai-cli": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js"
+  },
+  "keywords": [
+    "openai",
+    "typescript",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.19.23",
+    "typescript": "^5.4.0"
+  }
+}
